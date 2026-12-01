@@ -1,5 +1,5 @@
 const fs = require('fs');
-const input = fs.readFileSync('input.txt').toString().split("\n");
+const input = fs.readFileSync('../inputs/day-1.txt').toString().split("\n");
 
 const bottomThree = (array) => {
     const counts = new Map();
