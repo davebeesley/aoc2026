@@ -6,15 +6,11 @@ const sequence = 'roygbv';
 let lastWaypoint = undefined;
 let totalDistance = 0;
 
-Array.from(input).forEach((waypoint, index) => {
+Array.from(input).forEach((waypoint) => {
     waypointIndex = sequence.indexOf(waypoint);
     lastWaypointIndex = lastWaypoint ? sequence.indexOf(lastWaypoint) : 0;
 
-    if (waypointIndex > lastWaypointIndex) {
-        totalDistance += waypointIndex - lastWaypointIndex;
-    } else {
-        totalDistance += (sequence.length - lastWaypointIndex) + waypointIndex;
-    }
+    totalDistance += waypointIndex > lastWaypointIndex ? waypointIndex - lastWaypointIndex : (sequence.length - lastWaypointIndex) + waypointIndex;
 
     lastWaypoint = waypoint;
 })
